@@ -55,7 +55,15 @@ async function handleSubmit(event) {
 
     createGallery(data.hits);
 
-    if (data.totalHits > PER_PAGE) {
+    const totalPages = Math.ceil(data.totalHits / PER_PAGE);
+
+    if (page >= totalPages) {
+      hideLoadMoreButton();
+      iziToast.info({
+        position: 'topRight',
+        message: "We're sorry, but you've reached the end of search results.",
+      });
+    } else {
       showLoadMoreButton();
     }
   } catch (error) {
